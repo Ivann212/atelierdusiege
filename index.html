@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier du Siège | Tapissier d'Art à Arras</title>
+    <meta name="description" content="Atelier du Siège - Tapissier d'art et restauration de sièges à Arras. Savoir-faire artisanal, réfection de fauteuils, canapés et création sur-mesure depuis plus de 25 ans.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #F7F5F2;
+            --color-bg-alt: #EDE9E3;
+            --color-cream: #FAF8F5;
+            --color-text: #2C2824;
+            --color-text-light: #6B6560;
+            --color-accent: #8B7355;
+            --color-accent-dark: #6B5A47;
+            --color-gold: #C4A77D;
+            --color-dark: #1E1B18;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Karla', -apple-system, sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            animation: fadeIn 0.8s var(--transition-smooth);
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        ::selection { background: var(--color-accent); color: var(--color-cream); }
+        h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+        p { font-weight: 300; letter-spacing: 0.01em; }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s var(--transition-smooth);
+        }
+        .nav.scrolled {
+            background: rgba(247, 245, 242, 0.97); backdrop-filter: blur(20px);
+            padding: 1rem 4rem; box-shadow: 0 2px 40px rgba(0,0,0,0.06);
+        }
+        .nav-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.03em; }
+        .nav-logo span { color: var(--color-accent); }
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+        .nav-links a {
+            font-size: 0.82rem; font-weight: 500; letter-spacing: 0.14em;
+            text-transform: uppercase; position: relative; padding: 0.5rem 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+            background: var(--color-accent); transition: width 0.4s var(--transition-smooth);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+            padding: 1rem 2.2rem; background: var(--color-text); color: var(--color-cream);
+            border: none; cursor: pointer; transition: all 0.4s var(--transition-smooth);
+        }
+        .nav-cta:hover { background: var(--color-accent); transform: translateY(-2px); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .nav-toggle span { width: 28px; height: 2px; background: var(--color-text); transition: all 0.3s var(--transition-smooth); }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+        .hero-content {
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 8rem 5rem 4rem 4rem; background: var(--color-bg); position: relative; z-index: 2;
+        }
+        .hero-bg-pattern {
+            position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232C2824' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-text { animation: slideUp 1s var(--transition-smooth) 0.2s both; position: relative; z-index: 2; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+            text-transform: uppercase; color: var(--color-accent); margin-bottom: 2rem;
+        }
+        .hero-badge::before { content: ''; width: 40px; height: 1px; background: var(--color-accent); }
+        .hero h1 { font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 400; line-height: 1.1; margin-bottom: 1.8rem; }
+        .hero h1 em { font-style: italic; color: var(--color-accent); }
+        .hero-description { font-size: 1.1rem; color: var(--color-text-light); margin-bottom: 2.5rem; max-width: 480px; line-height: 1.8; }
+        .hero-cta-group { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 0.75rem; padding: 1.2rem 2.4rem;
+            background: var(--color-text); color: var(--color-cream); font-size: 0.78rem;
+            font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+            border: none; cursor: pointer; transition: all 0.4s var(--transition-smooth);
+        }
+        .btn-primary:hover { background: var(--color-accent); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(139, 115, 85, 0.25); }
+        .btn-primary svg { width: 16px; height: 16px; transition: transform 0.3s var(--transition-smooth); }
+        .btn-primary:hover svg { transform: translateX(5px); }
+        .btn-secondary {
+            display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.82rem;
+            font-weight: 500; letter-spacing: 0.1em; transition: color 0.3s var(--transition-smooth);
+        }
+        .btn-secondary:hover { color: var(--color-accent); }
+        .btn-secondary span {
+            width: 48px; height: 48px; border: 1px solid var(--color-text); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s var(--transition-smooth);
+        }
+        .btn-secondary:hover span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-cream); }
+
+        .hero-visual { position: relative; animation: slideUp 1s var(--transition-smooth) 0.4s both; }
+        .hero-image-main { position: absolute; inset: 0; overflow: hidden; }
+        .hero-image-main::before {
+            content: ''; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(90deg, var(--color-bg) 0%, transparent 20%), linear-gradient(180deg, transparent 70%, rgba(30, 27, 24, 0.4) 100%);
+        }
+        .hero-image-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 8s var(--transition-smooth); }
+        .hero:hover .hero-image-main img { transform: scale(1.05); }
+        .hero-floating-card {
+            position: absolute; bottom: 60px; left: -40px; background: var(--color-cream);
+            padding: 2rem 2.5rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15); z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero-floating-card .number { font-family: var(--font-display); font-size: 3.5rem; font-weight: 600; color: var(--color-accent); line-height: 1; }
+        .hero-floating-card .label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-light); margin-top: 0.5rem; }
+        .hero-accent-image {
+            position: absolute; top: 100px; right: 50px; width: 180px; height: 240px; z-index: 10;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); overflow: hidden; animation: float 7s ease-in-out infinite; animation-delay: -2s;
+        }
+        .hero-accent-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Sections */
+        section { padding: 7rem 4rem; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4.5rem; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 1rem; font-size: 0.72rem;
+            font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+            color: var(--color-accent); margin-bottom: 1.5rem;
+        }
+        .section-tag::before, .section-tag::after { content: ''; width: 30px; height: 1px; background: var(--color-gold); }
+        .section-title { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 1.2rem; }
+        .section-subtitle { font-size: 1.05rem; color: var(--color-text-light); line-height: 1.8; }
+
+        /* Savoir-Faire */
+        .savoir-faire { background: var(--color-cream); }
+        .savoir-faire-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+        .savoir-faire-card { background: var(--color-bg); position: relative; transition: all 0.5s var(--transition-smooth); overflow: hidden; }
+        .savoir-faire-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--color-accent); transform: scaleX(0); transform-origin: left;
+            transition: transform 0.5s var(--transition-smooth); z-index: 2;
+        }
+        .savoir-faire-card:hover::before { transform: scaleX(1); }
+        .savoir-faire-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); }
+        .savoir-faire-image { width: 100%; height: 280px; overflow: hidden; }
+        .savoir-faire-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--transition-smooth); }
+        .savoir-faire-card:hover .savoir-faire-image img { transform: scale(1.08); }
+        .savoir-faire-content { padding: 2rem; }
+        .savoir-faire-card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+        .savoir-faire-card p { color: var(--color-text-light); font-size: 0.92rem; line-height: 1.7; }
+
+        /* Réalisations */
+        
+
+        .realisations {
+            background: var(--color-dark);
+            color: var(--color-cream);
+            padding: 7rem 4rem;
+        }
+
+        .realisations .section-tag {
+            color: var(--color-gold);
+        }
+
+        .realisations .section-tag::before,
+        .realisations .section-tag::after {
+            background: var(--color-gold);
+        }
+
+        .realisations .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+       
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 320px 320px;
+            gap: 1rem;
+        }
+
+        .gallery-grid .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        
+        .gallery-grid .gallery-item:nth-child(1) {
+            grid-column: span 5;
+            grid-row: span 2;
+        }
+
+        .gallery-grid .gallery-item:nth-child(2) { grid-column: span 4; }
+        .gallery-grid .gallery-item:nth-child(3) { grid-column: span 3; }
+        .gallery-grid .gallery-item:nth-child(4) { grid-column: span 3; }
+        .gallery-grid .gallery-item:nth-child(5) { grid-column: span 4; }
+
+        .gallery-grid .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--transition-smooth);
+        }
+
+        .gallery-grid .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 50%,
+                rgba(30, 27, 24, 0.85) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.4s var(--transition-smooth);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-grid .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            transform: translateY(20px);
+            transition: transform 0.4s var(--transition-smooth);
+        }
+
+        .gallery-grid .gallery-item:hover .gallery-overlay h4 {
+            transform: translateY(0);
+        }
+
+    
+
+        .gallery-extended {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-extended .gallery-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+
+         
+            grid-column: auto !important;
+            grid-row: auto !important;
+        }
+
+        .gallery-extended img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-extended .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+
+        /* Process */
+        .process { background: var(--color-bg); }
+        .process-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .process-image { position: relative; }
+        .process-image-main { aspect-ratio: 4/5; overflow: hidden; }
+        .process-image-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--transition-smooth); }
+        .process-image:hover .process-image-main img { transform: scale(1.03); }
+        .process-image-accent { position: absolute; bottom: -30px; right: -30px; width: 200px; height: 260px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); }
+        .process-image-accent img { width: 100%; height: 100%; object-fit: cover; }
+        .process-content .section-tag { justify-content: flex-start; }
+        .process-content .section-tag::before { display: none; }
+        .process-steps { display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem; }
+        .process-step { display: grid; grid-template-columns: 60px 1fr; gap: 1.5rem; align-items: start; padding: 1.8rem; background: var(--color-cream); transition: all 0.4s var(--transition-smooth); }
+        .process-step:hover { transform: translateX(10px); box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06); }
+        .step-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; color: var(--color-accent); line-height: 1; }
+        .step-content h4 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .step-content p { color: var(--color-text-light); font-size: 0.88rem; }
+
+        /* Testimonials */
+        .testimonials { background: var(--color-bg-alt); position: relative; overflow: hidden; }
+        .testimonials::before {
+            content: '"'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-family: var(--font-display); font-size: 35vw; color: var(--color-text); opacity: 0.02; line-height: 1; pointer-events: none;
+        }
+        .testimonials-container { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+        .testimonial-content { font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2rem); font-style: italic; line-height: 1.7; margin-bottom: 2.5rem; }
+        .testimonial-author { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .testimonial-author strong { font-size: 1rem; font-weight: 600; }
+        .testimonial-author span { font-size: 0.85rem; color: var(--color-text-light); }
+        .testimonial-rating { display: flex; gap: 0.25rem; margin-top: 0.8rem; color: var(--color-gold); }
+
+        /* About */
+        .about { background: var(--color-cream); }
+        .about-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-images { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .about-img { overflow: hidden; }
+        .about-img:first-child { margin-top: 2.5rem; aspect-ratio: 3/4; }
+        .about-img:last-child { aspect-ratio: 3/4; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--transition-smooth); }
+        .about-img:hover img { transform: scale(1.05); }
+        .about-content .section-tag { justify-content: flex-start; }
+        .about-content .section-tag::before { display: none; }
+        .about-text { font-size: 1.02rem; color: var(--color-text-light); margin-bottom: 1.5rem; line-height: 1.8; }
+        .about-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+        .highlight-item { display: flex; flex-direction: column; gap: 0.3rem; }
+        .highlight-number { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--color-accent); }
+        .highlight-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-light); }
+
+        /* Services */
+        .services { background: var(--color-bg); }
+        .services-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+        .service-card { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-cream); overflow: hidden; transition: all 0.5s var(--transition-smooth); }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); }
+        .service-image { aspect-ratio: 1; overflow: hidden; }
+        .service-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--transition-smooth); }
+        .service-card:hover .service-image img { transform: scale(1.1); }
+        .service-content { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .service-content h3 { font-size: 1.45rem; margin-bottom: 0.8rem; }
+        .service-content p { color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.7; }
+        .service-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); transition: gap 0.3s var(--transition-smooth); }
+        .service-link:hover { gap: 1rem; }
+
+        /* Contact */
+        .contact { background: var(--color-dark); color: var(--color-cream); }
+        .contact-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+        .contact-info h2 { font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+        .contact-info > p { color: rgba(255, 255, 255, 0.6); margin-bottom: 2.5rem; max-width: 420px; line-height: 1.8; }
+        .contact-details { display: flex; flex-direction: column; gap: 1.8rem; }
+        .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+        .contact-icon { width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--color-gold); }
+        .contact-text strong { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-gold); margin-bottom: 0.4rem; }
+        .contact-text span, .contact-text a { font-size: 1.05rem; color: var(--color-cream); line-height: 1.6; transition: color 0.3s var(--transition-smooth); }
+        .contact-text a:hover { color: var(--color-gold); }
+        .contact-form-wrapper { background: rgba(255, 255, 255, 0.03); padding: 2.5rem; }
+        .contact-form h3 { font-size: 1.4rem; margin-bottom: 1.8rem; }
+        .form-group { margin-bottom: 1.3rem; }
+        .form-group label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; color: rgba(255, 255, 255, 0.6); }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.9rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--color-cream); font-family: var(--font-body); font-size: 0.95rem; transition: all 0.3s var(--transition-smooth); }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--color-gold); background: rgba(255, 255, 255, 0.08); }
+        .form-group textarea { min-height: 110px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .btn-submit { width: 100%; padding: 1.1rem 2rem; background: var(--color-gold); color: var(--color-dark); font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.4s var(--transition-smooth); }
+        .btn-submit:hover { background: var(--color-cream); transform: translateY(-3px); }
+
+        /* Map */
+        .map-section { height: 400px; background: var(--color-bg-alt); position: relative; }
+        .map-section iframe { width: 100%; height: 100%; filter: grayscale(100%) contrast(1.1); transition: filter 0.5s var(--transition-smooth); }
+        .map-section:hover iframe { filter: grayscale(0%) contrast(1); }
+
+        /* Footer */
+        .footer { background: var(--color-text); color: var(--color-cream); padding: 4.5rem 4rem 2rem; }
+        .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .footer-brand .nav-logo { color: var(--color-cream); margin-bottom: 1.2rem; display: block; }
+        .footer-brand p { color: rgba(255, 255, 255, 0.5); font-size: 0.92rem; margin-bottom: 1.8rem; line-height: 1.7; }
+        .footer-social { display: flex; gap: 0.8rem; }
+        .footer-social a { width: 42px; height: 42px; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; color: var(--color-cream); transition: all 0.3s var(--transition-smooth); }
+        .footer-social a:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-dark); }
+        .footer-col h4 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 1.2rem; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+        .footer-col a { color: rgba(255, 255, 255, 0.5); font-size: 0.88rem; transition: color 0.3s var(--transition-smooth); }
+        .footer-col a:hover { color: var(--color-gold); }
+        .footer-bottom { max-width: 1400px; margin: 0 auto; padding-top: 1.8rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: rgba(255, 255, 255, 0.4); }
+
+        .scroll-top { position: fixed; bottom: 2rem; right: 2rem; width: 48px; height: 48px; background: var(--color-text); color: var(--color-cream); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.4s var(--transition-smooth); z-index: 99; }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: var(--color-accent); transform: translateY(-5px); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s var(--transition-smooth); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1200px) {
+            section { padding: 5.5rem 3rem; }
+            .hero { grid-template-columns: 1fr; min-height: auto; }
+            .hero-content { padding: 8rem 3rem 4rem; order: 2; }
+            .hero-visual { height: 60vh; min-height: 450px; order: 1; }
+            .hero-image-main::before { background: linear-gradient(180deg, transparent 60%, var(--color-bg) 100%); }
+            .hero-floating-card { bottom: auto; top: 2rem; left: 2rem; }
+            .hero-accent-image { top: auto; bottom: 2rem; right: 2rem; width: 140px; height: 180px; }
+            .nav { padding: 1.2rem 3rem; }
+            
+            
+        }
+        @media (max-width: 992px) {
+            .nav-links, .nav-cta { display: none; }
+            .nav-toggle { display: flex; }
+            .savoir-faire-grid { grid-template-columns: 1fr; max-width: 500px; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .gallery-grid .gallery-item {
+                grid-column: span 1 !important;
+                grid-row: span 1 !important;
+            }
+            .gallery-grid .gallery-item:nth-child(1),
+            .gallery-grid .gallery-item:nth-child(2),
+            .gallery-grid .gallery-item:nth-child(3),
+            .gallery-grid .gallery-item:nth-child(4),
+            .gallery-grid .gallery-item:nth-child(5) {
+                grid-column: span 1 !important;
+                grid-row: span 1 !important;
+            }
+            .process-container, .about-container, .contact-container { grid-template-columns: 1fr; }
+            .process-image { order: -1; max-width: 500px; margin: 0 auto; }
+            .process-image-accent { right: 0; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { grid-template-columns: 1fr; }
+            .service-image { aspect-ratio: 16/9; }
+            .footer-container { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .footer-brand { grid-column: span 2; }
+        }
+        @media (max-width: 767px) {
+            section { padding: 4rem 1.5rem; }
+            .nav { padding: 1rem 1.5rem; }
+            .hero-content { padding: 5rem 1.5rem 3rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-accent-image { display: none; }
+            .section-title { font-size: 1.9rem; }
+            .about-images { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; }
+            .about-img:first-child { margin-top: 0; }
+            
+            .form-row { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .footer-brand { grid-column: span 1; }
+            .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 425px) {
+            .process-image-accent { display: none;}
+
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <a href="#home" class="nav-logo">Atelier du <span>Siège</span></a>
+        <ul class="nav-links">
+            <li><a href="#savoir-faire">Savoir-faire</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#atelier">L'Atelier</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="tel:+33321000000" class="nav-cta">Prendre RDV</a>
+        <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-bg-pattern"></div>
+            <div class="hero-text">
+                <div class="hero-badge">Artisan Tapissier à Arras</div>
+                <h1>L'art de sublimer <em>vos sièges</em></h1>
+                <p class="hero-description">Restauration, réfection et création sur-mesure. Un savoir-faire artisanal transmis avec passion, au cœur de la Grand'Place d'Arras.</p>
+                <div class="hero-cta-group">
+                    <a href="#contact" class="btn-primary">Demander un devis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <a href="#realisations" class="btn-secondary"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>Voir nos créations</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-main">
+                <img src="./images/image_01.png"/>
+            </div>
+            <div class="hero-floating-card"><div class="number">25+</div><div class="label">Années d'expertise</div></div>
+            <div class="hero-accent-image">
+                <img src="./images/image_02.png"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="savoir-faire" id="savoir-faire">
+        <div class="section-header">
+            <div class="section-tag">Notre expertise</div>
+            <h2 class="section-title">Un savoir-faire d'exception</h2>
+            <p class="section-subtitle">Chaque pièce est unique. Nous lui redonnons vie avec des techniques traditionnelles et des matériaux nobles sélectionnés avec soin.</p>
+        </div>
+        <div class="savoir-faire-grid">
+            <div class="savoir-faire-card reveal">
+                <div class="savoir-faire-image">
+                    <img src="./images/image_03.png"/>
+                </div>
+                <div class="savoir-faire-content">
+                    <h3>Restauration traditionnelle</h3>
+                    <p>Nous respectons les techniques ancestrales de garnissage : crin, ressorts, sangles. Chaque geste perpétue un art séculaire pour redonner noblesse à vos sièges anciens.</p>
+                </div>
+            </div>
+            <div class="savoir-faire-card reveal">
+                <div class="savoir-faire-image">
+                    <img src="./images/image_04.png"/>
+                </div>
+                <div class="savoir-faire-content">
+                    <h3>Réfection contemporaine</h3>
+                    <p>Associer tradition et modernité pour créer des assises confortables et durables. Mousses haute résilience, tissus techniques et finitions impeccables.</p>
+                </div>
+            </div>
+            <div class="savoir-faire-card reveal">
+                <div class="savoir-faire-image">
+                    <img src="./images/image_05.png"/>
+                </div>
+                <div class="savoir-faire-content">
+                    <h3>Création sur-mesure</h3>
+                    <p>Vous imaginez, nous réalisons. Têtes de lit, banquettes, poufs... Des créations uniques qui s'adaptent parfaitement à votre intérieur et à vos envies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="realisations" id="realisations">
+        <div class="section-header">
+            <div class="section-tag">Portfolio</div>
+            <h2 class="section-title">Nos réalisations</h2>
+            <p class="section-subtitle">Chaque projet raconte une histoire. Découvrez quelques-unes de nos restaurations et créations qui témoignent de notre passion.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="./images/image_01.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_07.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_08.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_09.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_10.png"/>
+            </div>
+        </div>
+        <div class="gallery-extended">
+            <div class="gallery-item reveal">
+                <img src="./images/image_11.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_12.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_13.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_14.png"/>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="./images/image_15.png"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="process-container">
+
+            <div class="process-image reveal">
+                <div class="process-image-main">
+                    <img src="./images/image_16.png"/>
+                </div>
+
+                <div class="process-image-accent">
+                    <img src="./images/image_17.png"/>
+                </div>
+
+            </div>
+            <div class="process-content">
+                <div class="section-tag">Notre méthode</div>
+                <h2 class="section-title" style="text-align: left;">Un accompagnement personnalisé</h2>
+                <p style="color: var(--color-text-light); line-height: 1.8;">De la première rencontre à la livraison, nous vous guidons dans chaque étape de votre projet de restauration ou de création.</p>
+                <div class="process-steps">
+                    <div class="process-step reveal">
+                        <div class="step-number">01</div>
+                        <div class="step-content"><h4>Diagnostic & Conseil</h4><p>Analyse de votre siège, évaluation de l'état, conseil sur les options de restauration et choix des matériaux.</p></div></div>
+                    <div class="process-step reveal"><div class="step-number">02</div><div class="step-content"><h4>Devis détaillé</h4><p>Un devis transparent et complet, sans surprise. Nous prenons le temps d'expliquer chaque intervention.</p></div></div>
+                    <div class="process-step reveal"><div class="step-number">03</div><div class="step-content"><h4>Réalisation & Livraison</h4><p>Travail soigné dans notre atelier arrageois. Livraison possible ou récupération sur place.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <div class="section-tag">Témoignages</div>
+            <div class="testimonial-content reveal">« Un travail remarquable sur notre bergère de famille. L'Atelier du Siège a su redonner tout son éclat à cette pièce chargée de souvenirs. Un vrai artisan passionné, à l'écoute et de bon conseil. »</div>
+            <div class="testimonial-author">
+                <strong>Marie-Claire D.</strong>
+                <span>Arras — Restauration Bergère Louis XV</span>
+                <div class="testimonial-rating">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="atelier">
+        <div class="about-container">
+            <div class="about-images">
+                <div class="about-img reveal">
+                    <img src="./images/image_18.png"/>
+                </div>
+                <div class="about-img reveal">
+                    <img src="./images/image_19.png"/>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-tag">L'Atelier</div>
+                <h2 class="section-title" style="text-align: left;">La passion du beau geste</h2>
+                <p class="about-text">Installé au cœur d'Arras, à deux pas de la majestueuse Grand'Place, l'Atelier du Siège perpétue un savoir-faire artisanal d'excellence. Chaque siège qui franchit nos portes est traité avec le même soin, qu'il s'agisse d'une pièce de collection ou d'un fauteuil familial.</p>
+                <p class="about-text">Notre engagement : vous offrir un travail irréprochable, dans le respect des techniques traditionnelles et avec des matériaux de première qualité. Parce que chaque siège mérite une seconde vie.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item reveal"><div class="highlight-number">500+</div><div class="highlight-label">Sièges restaurés</div></div>
+                    <div class="highlight-item reveal"><div class="highlight-number">100%</div><div class="highlight-label">Fait main</div></div>
+                    <div class="highlight-item reveal"><div class="highlight-number">25</div><div class="highlight-label">Ans d'expérience</div></div>
+                    <div class="highlight-item reveal"><div class="highlight-number">4.9</div><div class="highlight-label">Note Google</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-tag">Nos prestations</div>
+            <h2 class="section-title">Services sur-mesure</h2>
+            <p class="section-subtitle">Du simple remplacement de tissu à la restauration complète, nous adaptons notre intervention à vos besoins.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="./images/image_20.png"/>
+                </div>
+                <div class="service-content">
+                    <h3>Restauration de sièges anciens</h3>
+                    <p>Garnissage traditionnel au crin, ressorts, sangles. Nous redonnons vie à vos fauteuils et canapés de style avec les techniques d'origine.</p>
+                    <a href="#contact" class="service-link">En savoir plus<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="./images/image_21.png"/>
+                </div>
+                <div class="service-content">
+                    <h3>Réfection contemporaine</h3>
+                    <p>Remplacement de mousse, changement de tissu, réparation de structure. Une rénovation complète pour vos sièges modernes.</p>
+                    <a href="#contact" class="service-link">En savoir plus<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="./images/image_22.png"/>
+                </div>
+                <div class="service-content">
+                    <h3>Création sur-mesure</h3>
+                    <p>Têtes de lit, banquettes, poufs, coussins décoratifs... Nous créons des pièces uniques adaptées à votre intérieur.</p>
+                    <a href="#contact" class="service-link">En savoir plus<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="./images/image_23.png"/>
+                </div>
+                <div class="service-content">
+                    <h3>Conseil & Tissus</h3>
+                    <p>Un large choix de tissus d'ameublement : velours, lin, cuir, tissus techniques. Nous vous guidons dans votre sélection.</p>
+                    <a href="#contact" class="service-link">En savoir plus<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Parlons de votre projet</h2>
+                <p>Vous avez un siège à restaurer ou un projet de création ? Contactez-nous pour un devis gratuit et personnalisé. Nous vous accueillons sur rendez-vous dans notre atelier.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                        <div class="contact-text"><strong>Adresse</strong><span>Grand'Place<br>62000 Arras</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <div class="contact-text"><strong>Téléphone</strong><a href="tel:+33321000000">03 21 00 00 00</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div class="contact-text"><strong>Horaires</strong><span>Mar - Sam : 9h30 - 12h30 / 14h - 18h30<br>Fermé dimanche et lundi</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg></div>
+                        <div class="contact-text"><strong>Email</strong><a href="mailto:contact@atelierdusiege.fr">contact@atelierdusiege.fr</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <form class="contact-form" id="contactForm">
+                    <h3>Demande de devis</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label for="name">Nom</label><input type="text" id="name" name="name" required></div>
+                        <div class="form-group"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone"></div>
+                    </div>
+                    <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+                    <div class="form-group"><label for="subject">Type de prestation</label><input type="text" id="subject" name="subject" placeholder="Restauration, réfection, création..."></div>
+                    <div class="form-group"><label for="message">Décrivez votre projet</label><textarea id="message" name="message" placeholder="Type de siège, état actuel, vos attentes..." required></textarea></div>
+                    <button type="submit" class="btn-submit">Envoyer ma demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="map-section">
+        <iframe
+            src="https://www.google.com/maps?q=17+Grand'Place,+62000+Arras&output=embed"
+            width="100%"
+            height="450"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">Atelier du <span>Siège</span></a>
+                <p>Tapissier d'art à Arras depuis plus de 25 ans. Restauration, réfection et création sur-mesure pour redonner vie à vos sièges.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/atelierdusiegearras/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col"><h4>Navigation</h4><ul><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#services">Services</a></li><li><a href="#atelier">L'Atelier</a></li><li><a href="#contact">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">Restauration</a></li><li><a href="#services">Réfection</a></li><li><a href="#services">Création sur-mesure</a></li><li><a href="#services">Conseil tissus</a></li></ul></div>
+            <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+33321000000">03 21 00 00 00</a></li><li><a href="mailto:contact@atelierdusiege.fr">contact@atelierdusiege.fr</a></li><li><a href="https://goo.gl/maps/" target="_blank">Grand'Place, 62000 Arras</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Atelier du Siège. Tous droits réservés.</p><p>Artisan tapissier à Arras</p></div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.pageYOffset > 100); });
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('visible', window.pageYOffset > 500); });
+        scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() { reveals.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight - 150) el.classList.add('active'); }); }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'smooth' });
+            });
+        });
+        document.getElementById('contactForm').addEventListener('submit', function(e) { e.preventDefault(); alert('Merci pour votre message ! Nous vous recontacterons dans les plus brefs délais.'); this.reset(); });
+        document.getElementById('navToggle').addEventListener('click', () => { document.querySelector('.nav-links').classList.toggle('active'); });
+    </script>
+</body>
+</html>
